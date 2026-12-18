@@ -1,1 +1,91 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhali AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:#f4f5ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111525;border-bottom:1px solid #282d42}
+.logo{font-size:23px;font-weight:800;color:#a78bfa}
+.logo span{color:#fff}
+header p{color:#9ca3b8;font-size:12px}
+.layout{display:flex;min-height:100vh}
+nav{width:210px;background:#101525;padding:18px 12px}
+nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:13px;border:0;border-radius:9px;background:transparent;color:#cbd0e2;font-size:14px}
+nav button.active,nav button:hover{background:#29234b;color:#c4b5fd}
+main{padding:24px;max-width:1100px;width:100%}
+h1{font-size:27px;margin:4px 0}
+.muted{color:#9ca3b8;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.card,.panel{background:#141a2b;border:1px solid #292f45;border-radius:14px;padding:17px}
+.card b{font-size:21px;color:#c4b5fd}
+.panel{margin:16px 0}
+label{display:block;font-size:13px;color:#cbd0e2;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #343b55;background:#0b1020;color:white;font-size:14px}
+textarea{min-height:90px}
+.btn{border:0;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:white;padding:13px 17px;border-radius:9px;font-weight:bold;margin-top:12px}
+.btn2{background:#242b40;color:white;border:1px solid #3b4561;padding:11px;border-radius:9px}
+button{cursor:pointer}
+.section{display:none}
+.section.show{display:block}
+.preview{width:100%;max-height:340px;background:#05070d;border-radius:10px;margin-top:12px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.result{white-space:pre-wrap;background:#0b1020;padding:14px;border-radius:9px;margin-top:12px;color:#d8d9ff}
+footer{padding:20px;color:#818ba5;font-size:12px}
+@media(max-width:650px){
+.layout{display:block}nav{width:100%;display:flex;overflow:auto;padding:8px}
+nav button{min-width:max-content;width:auto;padding:11px}
+main{padding:16px}.cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">DHALI <span>AI STUDIO</span></div><p>AI Video Creation Studio · Mobile Edition</p></header>
+<div class="layout">
+<nav>
+<button class="active" onclick="show('home',this)">⌂ Dashboard</button>
+<button onclick="show('clip',this)">✂ Shorts Clipping</button>
+<button onclick="show('edit',this)">▣ Video Editor</button>
+<button onclick="show('seo',this)">✦ YouTube SEO</button>
+</nav>
+<main>
+<section id="home" class="section show">
+<h1>Welcome to Dhali AI Studio</h1><p class="muted">Your creative video workspace.</p>
+<div class="cards"><div class="card">Projects<br><b>01</b></div><div class="card">Tools<br><b>06</b></div><div class="card">Plan<br><b>Free</b></div></div>
+<div class="panel"><h3>Start creating</h3><p class="muted">Upload a video or open the Shorts clipping workspace.</p><button class="btn" onclick="show('clip',document.querySelectorAll('nav button')[1])">Create Shorts</button></div>
+<div class="panel"><h3>Studio features</h3><p class="muted">Video upload · Shorts workspace · Editing preview · SEO text helper</p></div>
+</section>
+<section id="clip" class="section">
+<h1>AI Shorts Clipping</h1><p class="muted">Add a video file to preview it in your browser.</p>
+<div class="panel"><label>YouTube video URL</label><input id="yt" placeholder="https://www.youtube.com/watch?v=...">
+<p class="muted">This demo does not download or process YouTube videos. Upload a video file you own or have permission to edit.</p>
+<label>Upload video</label><input type="file" id="videoFile" accept="video/*" onchange="previewVideo(event)">
+<video id="vid" class="preview" controls></video>
+<button class="btn" onclick="demoClip()">Create demo clip plan</button><div id="clipResult" class="result">Your clip plan will appear here.</div></div>
+</section>
+<section id="edit" class="section">
+<h1>Video Editor</h1><p class="muted">Basic local video preview.</p>
+<div class="panel"><label>Upload your video</label><input type="file" accept="video/*" onchange="previewVideo(event)">
+<video id="vid2" class="preview" controls></video>
+<div class="tools"><button class="btn2" onclick="alert('Use the video player controls to preview your file.')">▶ Preview</button><button class="btn2" onclick="alert('Timeline editing will be added in a later version.')">Timeline</button><button class="btn2" onclick="alert('Caption editor is planned for a later version.')">Captions</button><button class="btn2" onclick="alert('Transitions will be added in a later version.')">Transitions</button></div></div>
+</section>
+<section id="seo" class="section">
+<h1>YouTube SEO Helper</h1><p class="muted">Create a starter title, description and tags draft.</p>
+<div class="panel"><label>Video topic</label><input id="topic" placeholder="Example: Best mobile games">
+<label>Audience / language</label><input id="audience" placeholder="Example: USA audience, English">
+<button class="btn" onclick="makeSEO()">Generate SEO draft</button><div id="seoResult" class="result">Your SEO draft will appear here.</div><button class="btn2" onclick="copySEO()">Copy result</button></div>
+</section>
+<footer>Dhali AI Studio · Prototype version 1.0 · AI processing and export are not connected yet.</footer>
+</main></div>
+<script>
+function show(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function previewVideo(e){const f=e.target.files[0];if(!f)return;const v=document.getElementById('vid');const v2=document.getElementById('vid2');[v,v2].forEach(x=>{if(x){x.src=URL.createObjectURL(f)}})}
+function demoClip(){const url=document.getElementById('yt').value;document.getElementById('clipResult').textContent=(url?'YouTube link saved for your workflow: '+url+'\n':'No YouTube link entered.\n')+'Demo plan: choose an interesting moment, set a 9:16 crop, add captions, then export. Automatic clipping is not connected in this prototype.'}
+function makeSEO(){const t=document.getElementById('topic').value.trim();const a=document.getElementById('audience').value.trim();if(!t){alert('Please enter a video topic');return}document.getElementById('seoResult').textContent='TITLE\n'+t+' | Must-Watch Highlights\n\nDESCRIPTION\nWatch '+t+'! This video is made for '+(a||'viewers')+'. Subscribe for more videos.\n\nTAGS\n'+t+', '+t+' highlights, '+t+' video, trending videos, shorts'}
+function copySEO(){const t=document.getElementById('seoResult').textContent;navigator.clipboard?.writeText(t).then(()=>alert('Copied')).catch(()=>alert('Please select and copy the text manually.'))}
+</script>
+</body>
+</html>
